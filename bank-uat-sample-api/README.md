@@ -40,3 +40,5 @@ VALUES ('000000001234', 1000.00, 'THB');
 
 เก็บรหัสผ่านจริงไว้ใน Vault ที่องค์กรอนุมัติ และส่งเข้าสู่ Runtime เป็น Environment Variables เท่านั้น ไม่ต้องติดตั้งแพ็กเกจหรือเชื่อมต่อฐานข้อมูลเพื่อทดสอบการสร้างโค้ดในชุดนี้
 Store actual passwords in the organization's approved vault and inject them into the runtime as environment variables only. This code-generation test does not require installing packages or connecting to a database.
+
+UAT-GB-03 test change 2026-12-29 14:11:06 UTC+7

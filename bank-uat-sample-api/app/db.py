@@ -38,3 +38,29 @@ def get_connection() -> Connection:
         password=str(config["password"]),
         connect_timeout=5,
     )
+
+
+def check_connection() -> bool:
+    """Open a connection, run a simple probe query, and close it."""
+    conn = get_connection()
+    try:
+        with conn.cursor() as cur:
+            cur.execute("SELECT 1")
+            row = cur.fetchone()
+        return row is not None and row[0] == 1
+    finally:
+        conn.close()
+
+
+def account_exists(account_number: str) -> bool:
+    """Return True if an accounts row exists for the given account_id."""
+    conn = get_connection()
+    try:
+        with conn.cursor() as cur:
+            cur.execute(
+                "SELECT 1 FROM accounts WHERE account_id = %s",
+                (account_number,),
+            )
+            return cur.fetchone() is not None
+    finally:
+        conn.close()
