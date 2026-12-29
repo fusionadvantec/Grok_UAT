@@ -30,10 +30,12 @@
 |---|---|---|---|---|---|
 | A1 | Chat | ถาม: `Explain what app/main.py does.` | | | UAT-GB-05-A1-Chat.png |
 | A2 | Chat | ถาม: `List the API endpoints in this project.` | | | UAT-GB-05-A2-Chat.png |
-| A3 | Inline Edit (`Cmd+K`) | เลือกฟังก์ชันใน `app/db.py` แล้วสั่ง `Add a docstring` | | | UAT-GB-05-A3-InlineEdit.png |
-| A4 | Inline Edit (`Cmd+K`) | เลือกฟังก์ชันใน `app/main.py` แล้วสั่ง `Add type hints` | | | UAT-GB-05-A4-InlineEdit.png |
+| A3 | Selected-code edit (`Cmd+L`) | เลือกฟังก์ชันใน `app/db.py` กด `Cmd+L` แล้วสั่ง `Add a docstring` | | | UAT-GB-05-A3-InlineEdit.png |
+| A4 | Selected-code edit (`Cmd+L`) | เลือกฟังก์ชันใน `app/main.py` กด `Cmd+L` แล้วสั่ง `Add type hints` | | | UAT-GB-05-A4-InlineEdit.png |
 | A5 | Agent | เปิดแชต Agent ใหม่แล้วสั่ง `Add a GET /version endpoint returning {"version": "1.0.0"}.` | | | UAT-GB-05-A5-Agent.png |
 | A6 | TUI (CLI) | เปิด terminal ในโฟลเดอร์ repo แล้วรัน agent CLI ของ Grok Build (ดู [CLI overview](https://cursor.com/docs/cli/overview)) ถามว่า `Summarize this repository in 3 bullet points.` | | | UAT-GB-05-A6-TUI.png |
+
+> หมายเหตุ (29 ธ.ค. 2026): Grok Build เลิกใช้ Inline Edit แบบเดิมแล้ว การเลือกโค้ดแล้วกด `Cmd+L` (หรือ `Cmd+K`) จะส่งโค้ดเข้าแผง Agent แทน ([Agent mode docs](https://cursor.com/docs/inline-edit/overview)) ถือเป็นข้อเบี่ยงเบนจาก tracker ที่กำหนด "Inline Edit 2 ครั้ง" ไม่นับเป็น Fail
 
 หลังจบให้รีเซ็ตด้วย `git checkout . && git clean -fd` ภายใน `bank-uat-sample-api`
 
@@ -47,7 +49,7 @@
 2. ตั้งช่วงเวลาให้ครอบคลุมวันที่ทดสอบ
 3. ตรวจ 3 ส่วน
    - [ ] Active Users ต้องนับ uat-dev01 ในวันที่ทดสอบ
-   - [ ] การใช้งานแยกตามฟีเจอร์ (Chat, Cmd+K/Inline Edit, Agent) ต้องมีตัวเลขสอดคล้องกับกิจกรรม A1 ถึง A6
+   - [ ] การใช้งานแยกตามฟีเจอร์ (Chat, Agent) ต้องมีตัวเลขสอดคล้องกับกิจกรรม A1 ถึง A6
    - [ ] การใช้งานแยกตามโมเดลต้องแสดงโมเดลที่ใช้จริง
 4. ส่งออกรายงานเป็น CSV จากปุ่มดาวน์โหลดของแต่ละกราฟ
 - หลักฐาน: `UAT-GB-05-T2-Dashboard.png` (ต้องเห็นช่วงเวลาและตัวเลข Active Users), `UAT-GB-05-T2-Dashboard-Export.csv`
@@ -70,7 +72,7 @@ curl -sS -X POST https://api.cursor.com/teams/daily-usage-data \
   -d "{\"startDate\": $START, \"endDate\": $END}" \
   -o UAT-GB-05-T3-daily-usage.json -w "HTTP %{http_code}\n"
 ```
-- ตรวจ record ของ uat-dev01 ใน field `chatRequests`, `cmdkUsages`, `agentRequests` และ `mostUsedModel`
+- ตรวจ record ของ uat-dev01 ใน field `chatRequests`, `agentRequests`, `cmdkUsages` และ `mostUsedModel` (A3 และ A4 คาดว่าจะถูกนับใน `agentRequests` ไม่ใช่ `cmdkUsages`)
 
 ### 3.2 Usage events (รายละเอียดรายครั้ง แยกตามโมเดล)
 ```bash
@@ -101,7 +103,7 @@ curl -sS -G https://api.cursor.com/teams/audit-logs \
 | # | กิจกรรม | เวลาจริง (หัวข้อ 1) | พบใน Dashboard | พบใน API (field / event) | ตรงกัน? |
 |---|---|---|---|---|---|
 | A1-A2 | Chat 2 ครั้ง | | | | |
-| A3-A4 | Inline Edit 2 ครั้ง | | | | |
+| A3-A4 | Selected-code edit (`Cmd+L`) 2 ครั้ง | | | | |
 | A5 | Agent 1 ครั้ง | | | | |
 | A6 | TUI 1 ครั้ง | | | | |
 
