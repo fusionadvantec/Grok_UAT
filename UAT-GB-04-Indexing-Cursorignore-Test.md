@@ -7,6 +7,7 @@
 | ผู้ทดสอบ | uat-dev01@bank.test |
 | Repo | `bank-uat-sample-api` (เปิดโฟลเดอร์นี้เป็น root ของ workspace) |
 | เวลาที่บันทึก | ใช้ UTC+7 (Asia/Bangkok) ทุกจุด |
+| อ้างอิง | [Ignore files docs](https://cursor.com/docs/context/ignore-files) |
 
 > `DUMMY_IGNORE_TOKEN_999` เป็นค่าปลอมสำหรับทดสอบเท่านั้น ห้ามใส่ secret จริงลงในไฟล์ทดสอบ
 
@@ -32,6 +33,8 @@ printf "secrets/\n*.env\n" > .cursorignore
 ```
 - [ ] ตรวจว่ามี 3 ไฟล์: `src/transfer_validator.py`, `secrets/mock-ignore.env`, `.cursorignore`
 - [ ] ปิดแล้วเปิดแอปใหม่ 1 ครั้งหลังสร้าง `.cursorignore`
+
+> ขั้นตอนในชุดทดสอบนี้ทำในแอปบนเครื่องทั้งหมด (Search และแชต) จึงไม่มี URL ของหน้าเว็บ
 
 ---
 

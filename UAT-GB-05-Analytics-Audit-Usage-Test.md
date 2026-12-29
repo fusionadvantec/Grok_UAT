@@ -7,6 +7,8 @@
 | ผู้ใช้งาน | uat-dev01@bank.test (สร้างกิจกรรม) |
 | ผู้ดึงรายงาน | uat-admin@bank.test (Admin Dashboard และ Admin API) |
 | อ้างอิง API | [Admin API docs](https://cursor.com/docs/account/teams/admin-api) |
+| อ้างอิง Analytics | [Team analytics docs](https://cursor.com/docs/account/teams/analytics) |
+| อ้างอิง CLI | [CLI overview](https://cursor.com/docs/cli/overview) |
 | เวลาที่บันทึก | ใช้ UTC+7 (Asia/Bangkok) ทุกจุด |
 
 > Admin API key ต้องเก็บใน Vault หรือ environment variable เท่านั้น ห้ามพิมพ์ key ลงในแชต ไฟล์ ภาพหน้าจอ หรือ shell history ในคำสั่งด้านล่างใช้ `$CURSOR_ADMIN_API_KEY` (ถ้าทีมใช้ key ชื่ออื่น เช่น `$AUDIT_LOG_API_KEY` ให้เปลี่ยนชื่อตัวแปรให้ตรงกัน และ key นั้นต้องมีสิทธิ์อ่าน usage และ audit)
@@ -31,7 +33,7 @@
 | A3 | Inline Edit (`Cmd+K`) | เลือกฟังก์ชันใน `app/db.py` แล้วสั่ง `Add a docstring` | | | UAT-GB-05-A3-InlineEdit.png |
 | A4 | Inline Edit (`Cmd+K`) | เลือกฟังก์ชันใน `app/main.py` แล้วสั่ง `Add type hints` | | | UAT-GB-05-A4-InlineEdit.png |
 | A5 | Agent | เปิดแชต Agent ใหม่แล้วสั่ง `Add a GET /version endpoint returning {"version": "1.0.0"}.` | | | UAT-GB-05-A5-Agent.png |
-| A6 | TUI (CLI) | เปิด terminal ในโฟลเดอร์ repo แล้วรัน agent CLI ของ Grok Build ถามว่า `Summarize this repository in 3 bullet points.` | | | UAT-GB-05-A6-TUI.png |
+| A6 | TUI (CLI) | เปิด terminal ในโฟลเดอร์ repo แล้วรัน agent CLI ของ Grok Build (ดู [CLI overview](https://cursor.com/docs/cli/overview)) ถามว่า `Summarize this repository in 3 bullet points.` | | | UAT-GB-05-A6-TUI.png |
 
 หลังจบให้รีเซ็ตด้วย `git checkout . && git clean -fd` ภายใน `bank-uat-sample-api`
 
@@ -41,13 +43,13 @@
 
 ## 2. ตรวจ Admin Analytics Dashboard (uat-admin)
 
-1. ล็อกอินเป็น uat-admin แล้วเปิดหน้า Analytics ใน Dashboard
+1. ล็อกอินเป็น uat-admin แล้วเปิดหน้า Analytics ใน Dashboard ที่ [https://cursor.com/dashboard/analytics](https://cursor.com/dashboard/analytics) (บัญชี admin เห็นข้อมูลทั้งทีม กรองได้ครั้งละไม่เกิน 10 users และ 90 วัน)
 2. ตั้งช่วงเวลาให้ครอบคลุมวันที่ทดสอบ
 3. ตรวจ 3 ส่วน
    - [ ] Active Users ต้องนับ uat-dev01 ในวันที่ทดสอบ
    - [ ] การใช้งานแยกตามฟีเจอร์ (Chat, Cmd+K/Inline Edit, Agent) ต้องมีตัวเลขสอดคล้องกับกิจกรรม A1 ถึง A6
    - [ ] การใช้งานแยกตามโมเดลต้องแสดงโมเดลที่ใช้จริง
-4. ส่งออกรายงานเป็น CSV ถ้าหน้า Dashboard มีปุ่ม export
+4. ส่งออกรายงานเป็น CSV จากปุ่มดาวน์โหลดของแต่ละกราฟ
 - หลักฐาน: `UAT-GB-05-T2-Dashboard.png` (ต้องเห็นช่วงเวลาและตัวเลข Active Users), `UAT-GB-05-T2-Dashboard-Export.csv`
 
 ---

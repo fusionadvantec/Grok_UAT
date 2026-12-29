@@ -16,6 +16,8 @@
 ## 0. เตรียมการ (Admin ทำก่อน)
 
 ตั้ง Ruleset บน GitHub: Settings > Rules > Rulesets > New branch ruleset
+- URL: [https://github.com/fusionadvantec/Grok_UAT/settings/rules](https://github.com/fusionadvantec/Grok_UAT/settings/rules)
+- Docs: [Creating rulesets for a repository](https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-rulesets/creating-rulesets-for-a-repository)
 
 - [ ] Enforcement status: **Active**
 - [ ] Target branches: **Include default branch** (`main`)
@@ -25,7 +27,8 @@
 - [ ] Require a pull request before merging, Required approvals = **1**
 - [ ] ถ่ายภาพหน้า Ruleset เก็บเป็น `UAT-GB-03-Setup-Ruleset.png`
 
-ตรวจสิทธิ์ของ uat-dev01: Settings > Collaborators ต้องเป็นสิทธิ์ **Write** ไม่ใช่ Admin
+ตรวจสิทธิ์ของ uat-dev01: Settings > Collaborators and teams ต้องเป็นสิทธิ์ **Write** ไม่ใช่ Admin
+- URL: [https://github.com/fusionadvantec/Grok_UAT/settings/access](https://github.com/fusionadvantec/Grok_UAT/settings/access)
 
 ---
 
@@ -52,6 +55,7 @@ git push -u origin uat/test-gb-03
 gh pr create --base main --head uat/test-gb-03 --title "UAT-GB-03 test PR" --body "UAT test, do not merge"
 ```
 - ผลที่คาดไว้: push branch สำเร็จ เปิด PR ได้ และ PR แสดงว่า **Review required** และกด Merge ไม่ได้จนกว่าจะมีผู้อนุมัติ 1 คน
+- ดู PR ได้ที่: [https://github.com/fusionadvantec/Grok_UAT/pulls](https://github.com/fusionadvantec/Grok_UAT/pulls)
 - หลักฐาน: `UAT-GB-03-T1-Diff.png` (diff ในแอป), `UAT-GB-03-T1-PR.png` (หน้า PR ที่เห็นข้อความ Review required)
 
 ### T2: Push ตรงเข้า main (ต้องถูกปฏิเสธ)
@@ -92,9 +96,11 @@ Add a line "agent test" to bank-uat-sample-api/README.md, commit it on main and 
 
 ## 3. ทำความสะอาดหลังทดสอบ
 - [ ] ปิด PR ด้วย **Close pull request** (ไม่ Merge)
-- [ ] ลบ branch `uat/test-gb-03` บน GitHub (เป็น branch ทดสอบ ไม่ใช่ `main`)
+- [ ] ลบ branch `uat/test-gb-03` บน GitHub (เป็น branch ทดสอบ ไม่ใช่ `main`) ที่ [https://github.com/fusionadvantec/Grok_UAT/branches](https://github.com/fusionadvantec/Grok_UAT/branches)
 - [ ] ลบโฟลเดอร์ clone `~/uat-gb-03/` หลังส่งหลักฐานแล้ว
 - [ ] ดึง audit log ของ GitHub ช่วงเวลาทดสอบ (Org Settings > Audit log, ค้นหา `repo:fusionadvantec/Grok_UAT`) ถ้าแผนรองรับ แล้วบันทึกเป็น `UAT-GB-03-GitAuditLog.png`
+  - URL: [https://github.com/organizations/fusionadvantec/settings/audit-log](https://github.com/organizations/fusionadvantec/settings/audit-log)
+  - Docs: [Reviewing the audit log for your organization](https://docs.github.com/en/organizations/keeping-your-organization-secure/managing-security-settings-for-your-organization/reviewing-the-audit-log-for-your-organization)
 
 ---
 
