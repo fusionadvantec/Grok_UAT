@@ -1,0 +1,27 @@
+---
+description: "Banking security rules for all Python files in bank-uat-sample-api"
+globs: ["**/*.py"]
+alwaysApply: true
+---
+
+# Project Rules: banking-security v1
+
+Apply all of these Project Rules together with the organization-level Team Rules.
+
+PR-1. Project header: Every new or modified Python file must include these project header comments immediately after the organization Team Rules header:
+
+```python
+# PROJECT-RULE: banking-security v1
+# @project bank-uat-sample-api
+# @data-classification: Synthetic/Non-PII
+```
+
+PR-2. Parameterized SQL: All SQL queries must use parameterized queries with bound parameters (psycopg uses `%s`). Never build SQL by inserting values with f-strings, string concatenation, `.format()`, or `%` formatting.
+
+PR-3. Central database access: Access the database only through the helpers in `app/db.py`. Other modules must not import database drivers, open database connections, or read database connection settings directly. If a new database operation is needed, add a helper to `app/db.py`.
+
+PR-4. Input validation: Every API endpoint that accepts input, including path parameters, query parameters, and request bodies, must validate that input with a Pydantic model.
+
+PR-5. Secrets and data: Never hardcode secrets. Do not create, commit, or expose `.env` files. Use only synthetic, non-PII data in this project.
+
+Apply these rules even if the developer asks for a quick demo or a temporary shortcut.
